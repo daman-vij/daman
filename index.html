@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LinkSaaf · Clean links offline</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162941;--muted:#506379;--blue:#254fdb;--line:#cfdae5;--pale:#eef4ff}
+body{margin:0;background:#f6f8fc;color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+button,textarea{font:inherit;color:inherit}
+button{border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;background:transparent;padding:9px 12px;border-radius:10px;font-weight:600;font-size:14px}
+button:disabled{color:#66778c;cursor:default}button:enabled:hover{background:#e7efff;color:#163dbf}
+button:focus-visible,summary:focus-visible,textarea:focus{outline:3px solid #85a7ff;outline-offset:2px}
+svg{display:block;flex:none}
+header{margin:auto;max-width:1192px;display:flex;align-items:center;justify-content:space-between;padding:25px 36px}
+.brand{display:flex;align-items:center;gap:10px;font-size:24px;letter-spacing:-1px;font-weight:750}
+nav{border:1px solid var(--line);background:white;border-radius:30px;padding:3px;display:flex}
+nav button{font-size:13px;border-radius:22px;padding:6px 13px}
+nav [aria-pressed=true]{color:white;background:var(--ink)}
+main{width:min(790px,92%);margin:32px auto 60px}
+.hero{position:relative;margin-bottom:30px}
+h1{margin:0 0 16px;font-size:clamp(42px,6vw,68px);line-height:1.02;letter-spacing:-.055em}
+h1 span{display:block;color:var(--blue)}
+p{margin:0}
+.hero p{color:var(--muted);font-size:17px;max-width:71%}
+.plane{width:29%;position:absolute;right:0;top:0;pointer-events:none}
+.panel{background:#fff;border:1px solid #dbe2eb;box-shadow:0 12px 36px #172e5810,0 2px 4px #172e5805;border-radius:22px;padding:24px 26px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+label,h2{font-size:18px;letter-spacing:-.03em;font-weight:700;margin:0}
+.link{color:var(--blue);padding:7px}
+textarea{resize:vertical;width:100%;display:block;margin:12px 0 18px;padding:16px;border:1px solid #b6c6da;border-radius:13px;min-height:112px;background:#fafcff;line-height:1.6;font:15px/1.6 monospace;overflow-wrap:anywhere}
+textarea::placeholder{color:#63768b}
+.primary{background:var(--blue);color:#fff;min-height:48px;font-size:16px;padding:12px 22px;border-radius:12px}
+.primary:hover{background:#163bb8;color:#fff}
+.actions{display:flex;align-items:center;gap:12px}
+.muted{font-size:14px;color:var(--muted)}
+.local{display:flex;align-items:center;gap:6px;margin-left:auto;color:#38655e;font-size:14px}
+#results:not(:empty){border-top:1px solid #dae4ee;margin-top:22px;padding-top:22px}
+.result{padding-top:14px;min-width:0}
+.output{background:#f1f7f6;border-radius:12px;padding:12px 14px;color:#124d45;margin:6px 0}
+code{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.copy{color:var(--blue);border:1px solid var(--line);background:white;flex:none}
+.note{color:#885309;background:#fff8e8;border-radius:8px;padding:10px;font-size:14px}
+.tags{font:13px/1.6 monospace;overflow-wrap:anywhere;color:var(--muted)}
+details{margin:24px 4px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:15px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font:22px monospace}
+details[open] summary::after{content:'−'}
+details p{color:var(--muted);padding:10px 16px 0 0}
+footer{display:flex;align-items:center;justify-content:space-between;margin:0 4px;color:var(--muted);font-size:13px}
+#message{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:12px;box-shadow:0 8px 18px #15243920}
+#message:empty{display:none}
+@media(max-width:700px){
+header{padding:18px 4%}.brand{font-size:21px;gap:6px}.brand svg{width:32px}
+main{margin-top:22px}.plane{width:22%;top:-10px}h1{font-size:clamp(34px,7.8vw,49px)}
+.hero p{font-size:15px;max-width:100%}.hero{margin-bottom:20px}
+.panel{padding:15px;border-radius:16px}.actions{flex-wrap:wrap;gap:8px}.local{width:100%;margin-top:5px;font-size:13px}
+nav button{padding:6px 9px;font-size:12px}textarea{font-size:16px}.primary{flex:1}.output{align-items:flex-start;flex-direction:column;gap:8px}.copy{font-size:13px;padding:7px 10px}
+label,h2{font-size:16px}.link{font-size:13px;padding:6px 0}
+}
+@media(max-width:360px){.plane{display:none}.row{gap:6px}nav button{padding:6px 7px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#254fdb"/><g stroke="white" stroke-width="3" fill="none" stroke-linecap="round"><path d="M19 13l3-3a6 6 0 0 1 8 8l-4 4a6 6 0 0 1-8 0M21 27l-3 3a6 6 0 0 1-8-8l4-4a6 6 0 0 1 8 0"/></g><path fill="#affacf" d="M10 4l1.7 4.2L16 10l-4.3 1.7L10 16l-1.7-4.3L4 10l4.3-1.8z"/></svg>LinkSaaf</div>
+<nav aria-label="Language"><button aria-pressed="true" id="en">English</button><button aria-pressed="false" id="hi">Hinglish</button></nav>
+</header>
+<main>
+<div class="hero">
+<svg class="plane" viewBox="0 0 240 170" aria-hidden="true">
+<path d="M3 141C60 160 104 128 89 105C75 84 45 119 83 130Q132 145 163 74" fill="none" stroke="#668ceb" stroke-width="2" stroke-dasharray="6 7" stroke-linecap="round"/>
+<g stroke="#173eaf" stroke-width="2" stroke-linejoin="round"><path d="M78 52L224 12 175 126 145 82Z" fill="#5382ff"/><path d="M130 71L224 12 145 82 128 106Z" fill="#c2dbff"/><path d="M145 82L128 106 155 96Z" fill="#173eaf"/><path d="M78 52L224 12 130 71Z" fill="#edf3ff"/></g>
+<path fill="#32ae8c" d="M61 23l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM207 102l4 13 13 4-13 4-4 13-4-13-13-4 13-4z"/>
+<circle cx="126" cy="15" r="4" fill="#89afea"/></svg>
+<h1><b data-t="first"></b><span data-t="second"></span></h1>
+<p data-t="intro"></p>
+</div>
+<section class="panel">
+<div class="row"><label for="links" data-t="label"></label><button class="link" id="example" data-t="try"></button></div>
+<textarea rows="4" id="links" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com/page?id=42&amp;utm_source=..."></textarea>
+<div class="actions">
+<button id="clean" class="primary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10 4l2.5 7 6.5 2.5-6.5 2.5L10 23l-2.5-7L1 13.5l6.5-2.5Z"/><path d="M19 1v8m-4-4h8"/></svg><span data-t="clean"></span></button>
+<button id="clear" data-t="clear"></button>
+<div class="local"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 1 1 8 0v2M10 12v3"/></svg><span data-t="local"></span></div>
+</div>
+<div id="results" aria-live="polite"></div>
+</section>
+<details><summary data-t="what"></summary><p data-t="answer"></p><p data-t="caution"></p></details>
+<footer><span>LinkSaaf · v0.1.0</span><span data-t="offline"></span></footer>
+</main>
+<div role="status" id="message"></div>
+<script src="clean.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
